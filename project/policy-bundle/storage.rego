@@ -57,3 +57,17 @@ log_sink_violation(resource, resource_id, logging) := result if {
 		"violation_code": "STORAGE_LOG_MISSING",
 	}
 }
+all_violations contains result if {
+	some resource in input.storage
+	result := public_violation(resource, resource.id)
+}
+
+all_violations contains result if {
+	some resource in input.storage
+	result := encryption_violation(resource, resource.id)
+}
+
+all_violations contains result if {
+	some resource in input.storage
+	result := log_sink_violation(resource, resource.id, input.logging)
+}

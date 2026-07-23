@@ -75,3 +75,15 @@ test_log_sink_dangling_reference_fails if {
 		"violation_code": "STORAGE_LOG_MISSING",
 	}
 }
+test_bucket_a_compliant_produces_no_violations if {
+	resource := {"classification": "restricted", "public": false, "encryption": "customer-managed", "log_sink": "audit-main"}
+	not public_violation(resource, "bucket-a")
+	not encryption_violation(resource, "bucket-a")
+	not log_sink_violation(resource, "bucket-a", [{"id": "audit-main", "immutable": true}])
+}
+test_archive_c_out_of_scope_produces_no_decision if {
+	resource := {"classification": "internal", "public": false, "encryption": "none", "log_sink": "audit-main"}
+	not public_violation(resource, "archive-c")
+	not encryption_violation(resource, "archive-c")
+	not log_sink_violation(resource, "archive-c", [{"id": "audit-main", "immutable": true}])
+}
