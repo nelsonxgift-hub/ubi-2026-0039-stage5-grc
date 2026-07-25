@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "project_id": "GRC-A1",
+  "variant": "D3",
+  "candidate_binding": "UBI-2026-0039",
+  "assigned_pack": {
+    "file_name": "grc-stage-5-shared-b1.tar.gz",
+    "sha256": "35401db7422c5a289692ad33b8d0a69d2abcd668379709caa6bfbf38e9948ccb",
+    "manifest_signature": "446185eb9d10d17518cffbfc99723e147288ff63720cb872252ba192eaed4138",
+    "verified_before_use": true
+  },
+  "commit": "d4438ce5afe1c4a2957325188324ca8c1fba7f76",
+  "supported_environment": {
+    "os": "Parrot Security 6.4 (lorikeet)",
+    "cpu": "TODO: run `nproc` and record core count before final submission",
+    "memory_gb": "TODO: run `free -h` and record allocated VM memory before final submission",
+    "tool_versions": {
+      "opa": "1.18.2",
+      "python": "3.11.2"
+    }
+  },
+  "commands": {
+    "provision": "No external provisioning required beyond OPA 1.18.2 and Python 3.11.2 installed on host; jsonschema installed via pip install jsonschema --break-system-packages",
+    "build": "opa fmt --fail project/policy-bundle",
+    "test": "opa test project/policy-bundle -v > project/reports/opa-test-output.txt && bash generate_reports.sh && python3 generate_compliance_report.py",
+    "clean": "rm -f compliance-report.json project/generated/*-final.json project/reports/opa-test-output.txt"
+  },
+  "results": {
+    "public_tests": {
+      "passed": 30,
+      "failed": 0,
+      "report": "project/reports/opa-test-output.txt"
+    },
+    "runtime_seconds": "TODO: run `time opa test project/policy-bundle` and record total wall time before final submission",
+    "peak_memory_mb": "TODO: not measured; note as not applicable given local single-user VM execution, or measure with /usr/bin/time -v if required",
+    "output_hashes": {
+      "compliance-report.json#source_input_sha256": "87f2b4b7a47bc0714cba560cd9b12fd0fa59121b3bbaf943033fc0ad4b7dd4ea",
+      "project/policy-bundle/identity.rego": "69362d4d0fff37855eb4fb57e1559fd94599bd0dabf82c4d5e56544d8bb1ba74",
+      "project/policy-bundle/storage.rego": "a0073b3da67a6148a2ad92ce03b5f0de255d88a79c5525f232b780b6ec41f9ff",
+      "project/policy-bundle/endpoint.rego": "b4c714d3283790ca85eaa664b7d6e79bb0ba99eb54693fab7823a61b4dcd5e62"
+    }
+  },
+  "inputs": [
+    "project/input/control-state.json",
+    "project/input/public-fixtures.json",
+    "project/input/control-mapping.csv",
+    "project/schemas/control-state.schema.json"
+  ],
+  "outputs": [
+    "compliance-report.json",
+    "project/generated/identity-decisions-final.json",
+    "project/generated/storage-decisions-final.json",
+    "project/generated/endpoint-decisions-final.json",
+    "project/reports/opa-test-output.txt"
+  ],
+  "manual_preconditions": [
+    "OPA 1.18.2 and Python 3.11.2 installed on host machine",
+    "Python jsonschema module installed via pip",
+    "Archive grc-stage-5-shared-b1.tar.gz downloaded from the Advanced Dashboard and SHA-256 verified against the private overlay's published hash before extraction"
+  ],
+  "known_limitations": [
+    "No identity record in control-state.json carries an associated exception. The exception-join logic in identity.rego (DL-09) is proven correct via synthetic test fixtures (test_exception_join_*), not against real data, since no real fixture exercises this path.",
+    "endpoint.rego's allowed_with_exception audit rule is structurally present and mirrors identity.rego's proven logic, but is not exercised end-to-end against real control-state.json, since the only real exception (exc-01, tied to dev-302) is expired rather than valid. Correctness for a genuinely valid endpoint exception rests on code symmetry with the identity control, not an independent live-data run.",
+    "NF.STORAGE.RESTRICTED_PROTECTION's assigned rule text does not reference exceptions; no exception handling was implemented for the storage control by design, and this is a deliberate scope decision, not an oversight.",
+    "runtime_seconds and peak_memory_mb are not yet measured; both are marked TODO above and must be filled in before final submission."
+  ]
+}
