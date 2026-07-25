@@ -1,0 +1,36 @@
+{
+  "all_violations": [
+    {
+      "allow": false,
+      "control_id": "NF.ENDPOINT.MANAGED_HEALTH",
+      "resource_id": "dev-302",
+      "violation_code": "ENDPOINT_DISK_UNENCRYPTED"
+    },
+    {
+      "allow": false,
+      "control_id": "NF.ENDPOINT.MANAGED_HEALTH",
+      "resource_id": "dev-302",
+      "violation_code": "ENDPOINT_EDR_UNHEALTHY"
+    },
+    {
+      "allow": false,
+      "control_id": "NF.ENDPOINT.MANAGED_HEALTH",
+      "resource_id": "dev-302",
+      "violation_code": "ENDPOINT_UNMANAGED"
+    },
+    {
+      "allow": false,
+      "control_id": "NF.ENDPOINT.MANAGED_HEALTH",
+      "resource_id": "dev-303",
+      "violation_code": "ENDPOINT_EDR_UNHEALTHY"
+    }
+  ],
+  "allowed_with_exception": [],
+  "reference_time": "2026-07-13T08:00:00Z",
+  "test_dev_302_expired_exception_does_not_suppress": true,
+  "test_p_opa_07_endpoint_unmanaged": true,
+  "test_p_opa_08_endpoint_disk_unencrypted": true,
+  "test_p_opa_09_endpoint_edr_unhealthy": true,
+  "test_p_opa_10_endpoint_stale": true,
+  "test_recency_within_24h_produces_no_violation": true
+}

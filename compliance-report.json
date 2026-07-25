@@ -1,0 +1,69 @@
+{
+  "generated_at_utc": "2026-07-25T06:11:08.279016Z",
+  "source_input_file": "project/input/control-state.json",
+  "source_input_sha256": "87f2b4b7a47bc0714cba560cd9b12fd0fa59121b3bbaf943033fc0ad4b7dd4ea",
+  "policy_bundle_hashes": {
+    "identity.rego": "69362d4d0fff37855eb4fb57e1559fd94599bd0dabf82c4d5e56544d8bb1ba74",
+    "storage.rego": "a0073b3da67a6148a2ad92ce03b5f0de255d88a79c5525f232b780b6ec41f9ff",
+    "endpoint.rego": "b4c714d3283790ca85eaa664b7d6e79bb0ba99eb54693fab7823a61b4dcd5e62"
+  },
+  "total_violations": 9,
+  "violations": [
+    {
+      "allow": false,
+      "control_id": "NF.STORAGE.RESTRICTED_PROTECTION",
+      "resource_id": "bucket-b",
+      "violation_code": "STORAGE_LOG_MISSING"
+    },
+    {
+      "allow": false,
+      "control_id": "NF.STORAGE.RESTRICTED_PROTECTION",
+      "resource_id": "bucket-b",
+      "violation_code": "STORAGE_PUBLIC"
+    },
+    {
+      "allow": false,
+      "control_id": "NF.ENDPOINT.MANAGED_HEALTH",
+      "resource_id": "dev-302",
+      "violation_code": "ENDPOINT_DISK_UNENCRYPTED"
+    },
+    {
+      "allow": false,
+      "control_id": "NF.ENDPOINT.MANAGED_HEALTH",
+      "resource_id": "dev-302",
+      "violation_code": "ENDPOINT_EDR_UNHEALTHY"
+    },
+    {
+      "allow": false,
+      "control_id": "NF.ENDPOINT.MANAGED_HEALTH",
+      "resource_id": "dev-302",
+      "violation_code": "ENDPOINT_UNMANAGED"
+    },
+    {
+      "allow": false,
+      "control_id": "NF.ENDPOINT.MANAGED_HEALTH",
+      "resource_id": "dev-303",
+      "violation_code": "ENDPOINT_EDR_UNHEALTHY"
+    },
+    {
+      "allow": false,
+      "control_id": "NF.IDENTITY.PRIVILEGED_ASSURANCE",
+      "resource_id": "svc-201",
+      "violation_code": "IDENTITY_CREDENTIAL_STALE"
+    },
+    {
+      "allow": false,
+      "control_id": "NF.IDENTITY.PRIVILEGED_ASSURANCE",
+      "resource_id": "svc-201",
+      "violation_code": "IDENTITY_OWNER_MISSING"
+    },
+    {
+      "allow": false,
+      "control_id": "NF.IDENTITY.PRIVILEGED_ASSURANCE",
+      "resource_id": "usr-102",
+      "violation_code": "IDENTITY_MFA_WEAK"
+    }
+  ],
+  "total_allowed_with_exception": 0,
+  "allowed_with_exception": []
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CloudScale Dynamics Control State",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "assigned_control_outcomes", "identities", "storage", "endpoints", "logging", "exceptions"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "assigned_control_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "rule"],
+        "properties": {
+          "id": { "type": "string" },
+          "rule": { "type": "string" }
+        }
+      }
+    },
+    "identities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "privileged"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["human", "service"] },
+          "privileged": { "type": "boolean" },
+          "mfa": { "type": ["string", "null"] },
+          "last_review": { "type": ["string", "null"], "format": "date" },
+          "owner": { "type": ["string", "null"] },
+          "credential_age_days": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "storage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "classification", "public", "encryption", "log_sink"],
+        "properties": {
+          "id": { "type": "string" },
+          "classification": { "type": "string", "enum": ["restricted", "confidential", "internal"] },
+          "public": { "type": "boolean" },
+          "encryption": { "type": "string" },
+          "log_sink": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "managed", "disk_encrypted", "edr_healthy", "last_seen"],
+        "properties": {
+          "id": { "type": "string" },
+          "managed": { "type": "boolean" },
+          "disk_encrypted": { "type": "boolean" },
+          "edr_healthy": { "type": "boolean" },
+          "last_seen": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "logging": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "immutable", "retention_days", "last_event"],
+        "properties": {
+          "id": { "type": "string" },
+          "immutable": { "type": "boolean" },
+          "retention_days": { "type": "number" },
+          "last_event": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "resource_id", "owner", "reason", "approved_by", "expires_at", "compensating_control"],
+        "properties": {
+          "id": { "type": "string" },
+          "resource_id": { "type": "string" },
+          "owner": { "type": ["string", "null"] },
+          "reason": { "type": ["string", "null"] },
+          "approved_by": { "type": ["string", "null"] },
+          "expires_at": { "type": ["string", "null"], "format": "date-time" },
+          "compensating_control": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}
