@@ -1,0 +1,3 @@
+87f2b4b7a47bc0714cba560cd9b12fd0fa59121b3bbaf943033fc0ad4b7dd4ea  project/input/control-state.json
+7bed7d159472188dbf7407244382d994e2896f8b29e9025adbe7e904ca5165d7  project/input/public-fixtures.json
+0efe9558383522ae9602f9c71c718f7784e1145c2cd495b2c4d92325d255b59d  project/input/control-mapping.csv

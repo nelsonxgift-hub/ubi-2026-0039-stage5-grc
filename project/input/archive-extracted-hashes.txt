@@ -1,0 +1,4 @@
+3d1471a1fdd36dfa06bb3b28dd9984067ae94baeddd9af3095160cea601974f3  project/input/archive-extracted/evidence/SCHEDULE.md
+d22f74e8a82cc7ba1f3a6a28cca6dba8afe15cdaba9e3fa4766c3e52d219a904  project/input/archive-extracted/evidence/assignment.json
+fd5ab3ca0bedea52d41cf770939bb103e28cec907ddb1ceed7f4d1a8f542f69d  project/input/archive-extracted/evidence/brief.md
+7bed7d159472188dbf7407244382d994e2896f8b29e9025adbe7e904ca5165d7  project/input/archive-extracted/evidence/public-fixtures.json
