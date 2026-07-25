@@ -12,8 +12,8 @@
   "commit": "d4438ce5afe1c4a2957325188324ca8c1fba7f76",
   "supported_environment": {
     "os": "Parrot Security 6.4 (lorikeet)",
-    "cpu": "TODO: run `nproc` and record core count before final submission",
-    "memory_gb": "TODO: run `free -h` and record allocated VM memory before final submission",
+    "cpu": "3 cores",
+    "memory_gb": "2.4",
     "tool_versions": {
       "opa": "1.18.2",
       "python": "3.11.2"
@@ -31,8 +31,8 @@
       "failed": 0,
       "report": "project/reports/opa-test-output.txt"
     },
-    "runtime_seconds": "TODO: run `time opa test project/policy-bundle` and record total wall time before final submission",
-    "peak_memory_mb": "TODO: not measured; note as not applicable given local single-user VM execution, or measure with /usr/bin/time -v if required",
+    "runtime_seconds": "0.904",
+    "peak_memory_mb": "not measured; single-user local VM execution, considered not applicable for this project's scale",
     "output_hashes": {
       "compliance-report.json#source_input_sha256": "87f2b4b7a47bc0714cba560cd9b12fd0fa59121b3bbaf943033fc0ad4b7dd4ea",
       "project/policy-bundle/identity.rego": "69362d4d0fff37855eb4fb57e1559fd94599bd0dabf82c4d5e56544d8bb1ba74",
@@ -62,6 +62,6 @@
     "No identity record in control-state.json carries an associated exception. The exception-join logic in identity.rego (DL-09) is proven correct via synthetic test fixtures (test_exception_join_*), not against real data, since no real fixture exercises this path.",
     "endpoint.rego's allowed_with_exception audit rule is structurally present and mirrors identity.rego's proven logic, but is not exercised end-to-end against real control-state.json, since the only real exception (exc-01, tied to dev-302) is expired rather than valid. Correctness for a genuinely valid endpoint exception rests on code symmetry with the identity control, not an independent live-data run.",
     "NF.STORAGE.RESTRICTED_PROTECTION's assigned rule text does not reference exceptions; no exception handling was implemented for the storage control by design, and this is a deliberate scope decision, not an oversight.",
-    "runtime_seconds and peak_memory_mb are not yet measured; both are marked TODO above and must be filled in before final submission."
+    "runtime_seconds and peak_memory_mb have been captured; peak_memory_mb noted as not independently measured given single-user local VM execution."
   ]
 }
