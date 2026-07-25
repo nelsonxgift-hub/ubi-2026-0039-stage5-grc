@@ -1,0 +1,76 @@
+project/policy-bundle/identity_test.rego:128:
+data.identity.test_exception_join_valid_suppresses_and_logs: PASS (7.774499ms)
+
+project/policy-bundle/endpoint_test.rego:39:
+data.endpoint.test_recency_within_24h_produces_no_violation: PASS (5.669331ms)
+project/policy-bundle/endpoint_test.rego:30:
+data.endpoint.test_p_opa_10_endpoint_stale: PASS (7.463852ms)
+project/policy-bundle/endpoint_test.rego:42:
+data.endpoint.test_dev_302_expired_exception_does_not_suppress: PASS (3.568192ms)
+
+project/policy-bundle/storage_test.rego:3:
+data.storage.test_p_opa_04_storage_public: PASS (1.857462ms)
+project/policy-bundle/storage_test.rego:12:
+data.storage.test_p_opa_16_storage_public_different_id: PASS (1.526237ms)
+
+project/policy-bundle/identity_test.rego:3:
+data.identity.test_p_opa_01_mfa_weak: PASS (1.744235ms)
+
+project/policy-bundle/storage_test.rego:21:
+data.storage.test_p_opa_05_storage_unencrypted: PASS (1.0273ms)
+
+project/policy-bundle/identity_test.rego:13:
+data.identity.test_p_opa_13_mfa_weak_different_id: PASS (1.979015ms)
+
+project/policy-bundle/storage_test.rego:31:
+data.storage.test_p_opa_17_storage_unencrypted_different_id: PASS (1.453428ms)
+
+project/policy-bundle/identity_test.rego:23:
+data.identity.test_p_opa_02_owner_missing: PASS (1.407849ms)
+
+project/policy-bundle/storage_test.rego:40:
+data.storage.test_p_opa_06_storage_log_missing: PASS (1.114386ms)
+project/policy-bundle/storage_test.rego:59:
+data.storage.test_log_sink_non_immutable_fails: PASS (1.486049ms)
+
+project/policy-bundle/identity_test.rego:33:
+data.identity.test_p_opa_03_credential_stale: PASS (18.36911ms)
+
+project/policy-bundle/storage_test.rego:78:
+data.storage.test_bucket_a_compliant_produces_no_violations: PASS (4.079562ms)
+project/policy-bundle/storage_test.rego:50:
+data.storage.test_p_opa_18_storage_log_missing_different_id: PASS (33.459535ms)
+
+project/policy-bundle/endpoint_test.rego:3:
+data.endpoint.test_p_opa_07_endpoint_unmanaged: PASS (829.971µs)
+
+project/policy-bundle/storage_test.rego:84:
+data.storage.test_archive_c_out_of_scope_produces_no_decision: PASS (12.598212ms)
+project/policy-bundle/storage_test.rego:69:
+data.storage.test_log_sink_dangling_reference_fails: PASS (20.743117ms)
+
+project/policy-bundle/endpoint_test.rego:21:
+data.endpoint.test_p_opa_09_endpoint_edr_unhealthy: PASS (463.349µs)
+project/policy-bundle/endpoint_test.rego:12:
+data.endpoint.test_p_opa_08_endpoint_disk_unencrypted: PASS (736.873µs)
+
+project/policy-bundle/identity_test.rego:43:
+data.identity.test_usr_101_compliant_produces_no_decision: PASS (1.414092ms)
+project/policy-bundle/identity_test.rego:102:
+data.identity.test_exception_join_expired_overrides_code: PASS (6.211953ms)
+project/policy-bundle/identity_test.rego:57:
+data.identity.test_p_opa_12_exception_incomplete: PASS (1.78891ms)
+project/policy-bundle/identity_test.rego:66:
+data.identity.test_usr_103_non_privileged_produces_no_decision: PASS (956.204µs)
+project/policy-bundle/identity_test.rego:70:
+data.identity.test_missing_mfa_field_reuses_mfa_weak_code: PASS (1.821192ms)
+project/policy-bundle/identity_test.rego:80:
+data.identity.test_missing_type_field: PASS (1.434381ms)
+project/policy-bundle/identity_test.rego:47:
+data.identity.test_p_opa_11_exception_expired: PASS (11.400872ms)
+project/policy-bundle/identity_test.rego:115:
+data.identity.test_exception_join_incomplete_overrides_code: PASS (9.969532ms)
+project/policy-bundle/identity_test.rego:89:
+data.identity.test_exception_join_no_exception_reports_normally: PASS (13.953633ms)
+--------------------------------------------------------------------------------
+PASS: 30/30
